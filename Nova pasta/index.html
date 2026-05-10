@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital - Esfiharia</title>
+  <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#ffb300;
+color:#5a0000;
+padding-bottom:240px;
+}
+
+.header{
+position:relative;
+overflow:hidden;
+background:linear-gradient(180deg,#7d0000,#990000);
+padding:20px;
+border-bottom-left-radius:30px;
+border-bottom-right-radius:30px;
+color:white;
+}
+
+.topo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo{
+width:110px;
+height:110px;
+border-radius:50%;
+background:white;
+padding:5px;
+object-fit:cover;
+border:4px solid #ffcf40;
+}
+
+.titulo h1{
+font-size:2rem;
+line-height:1;
+margin-bottom:8px;
+}
+
+.titulo p{
+font-size:0.95rem;
+font-weight:bold;
+color:#ffd54d;
+}
+
+.tabs{
+margin-top:-10px;
+display:flex;
+gap:10px;
+padding:15px;
+}
+
+.tab{
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+background:#7d0000;
+color:white;
+padding:12px;
+text-align:center;
+border-radius:14px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.section-title{
+background:#ffcf40;
+padding:10px;
+border-radius:12px;
+margin:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+text-align:center;
+font-size:1.8rem;
+font-weight:bold;
+margin:10px 15px 20px;
+color:#7d0000;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+padding:0 15px;
+}
+
+.item{
+border:3px solid #ffe29a;
+background:#fff7e0;
+padding:12px;
+border-radius:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.item strong{
+font-size:0.95rem;
+}
+
+.price{
+background:#ffd54d;
+padding:6px 10px;
+border-radius:10px;
+font-weight:bold;
+margin-top:5px;
+display:inline-block;
+}
+
+.buttons{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.remove-btn,
+.add-btn{
+width:38px;
+height:38px;
+border:none;
+border-radius:50%;
+color:white;
+font-size:1.4rem;
+font-weight:bold;
+cursor:pointer;
+}
+
+.remove-btn{
+background:#444;
+}
+
+.add-btn{
+background:#8b0000;
+}
+
+.cart-modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+display:none;
+align-items:flex-end;
+justify-content:center;
+z-index:9999;
+}
+
+.cart-modal-content{
+background:#fff7e0;
+width:100%;
+max-height:80vh;
+border-top-left-radius:25px;
+border-top-right-radius:25px;
+padding:20px;
+overflow-y:auto;
+}
+
+.cart-item-modal{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+padding:12px;
+border-radius:14px;
+margin-bottom:10px;
+}
+
+.cart-item-actions{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.cart-modal-total{
+font-size:1.5rem;
+font-weight:bold;
+margin:15px 0;
+color:#7d0000;
+}
+
+.close-cart{
+width:100%;
+padding:14px;
+background:#444;
+color:white;
+border:none;
+border-radius:12px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
+}
+
+.cart{
+background:linear-gradient(180deg,#650000,#7d0000);
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:170px;
+padding:18px;
+border-top-left-radius:25px;
+border-top-right-radius:25px;
+color:white;
+box-shadow:0 -4px 20px rgba(0,0,0,.25);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+z-index:999;
+overflow:hidden;
+}
+
+.cart-top{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:15px;
+margin-bottom:15px;
+}
+
+.total{
+font-size:1.8rem;
+font-weight:bold;
+color:#ffd54d;
+}
+
+.whatsapp{
+width:100%;
+padding:16px;
+background:#25D366;
+border:none;
+border-radius:15px;
+font-size:1rem;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+#cartItems{
+flex:1;
+height:65px;
+overflow-y:auto;
+margin-top:8px;
+padding-right:5px;
+font-size:.95rem;
+}
+
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.titulo h1{
+font-size:1.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" style="width:100%;height:180px;object-fit:cover;border-radius:20px;margin-bottom:15px;border:4px solid #ffcf40;">
+
+  <div class="topo">
+    <img class="logo" src="https://i.imgur.com/4m0K8WQ.png">
+
+    <div class="titulo">
+      <h1>ESFIHARIA DA CASSIA</h1>
+      <p>🛵 Consultar taxa de entrega</p>
+      <p>Na compra de 10 esfihas, ganhe um refri de 1l.</p>
+      <p>Na compra de 20 esfihas ou mais, ganhe um refri de 2l.</p>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab" onclick="scrollToSection('salgadas-area')">🥟 Salgadas</div>
+  <div class="tab" onclick="scrollToSection('doces-area')">🍫 Doces</div>
+  <div class="tab" onclick="openCartModal()">🛒 Carrinho</div>
+</div>
+
+<div id="salgadas-area" class="section-title">🥟 ESFIHAS SALGADAS</div>
+<div class="grid" id="salgadas"></div>
+
+<div id="doces-area" class="section-title">🍫 ESFIHAS DOCES</div>
+<div class="grid" id="doces"></div>
+
+<div class="cart">
+  <div class="cart-top">
+    <div>
+      <strong>Seu Carrinho</strong>
+      <div id="cartItems"></div>
+    </div>
+
+    <div style="text-align:center;">
+      <div>Total</div>
+      <div class="total">R$ <span id="total">0.00</span></div>
+      <div style="margin-top:8px;font-size:1.8rem;cursor:pointer;" onclick="openCartModal()">🛒</div>
+    </div>
+  </div>
+
+  <button class="whatsapp" onclick="sendWhatsApp()">
+    ENVIAR PEDIDO PELO WHATSAPP
+  </button>
+</div>
+
+<div class="cart-modal" id="cartModal">
+  <div class="cart-modal-content">
+    <h2 style="margin-bottom:8px;color:#7d0000;">🛒 Seu Pedido</h2>
+
+    <div id="modalQuantity" style="margin-bottom:15px;font-weight:bold;color:#7d0000;">
+      0 itens
+    </div>
+
+    <div id="modalCartItems"></div>
+
+    <div class="cart-modal-total">
+      Total: R$ <span id="modalTotal">0.00</span>
+    </div>
+
+    <button class="whatsapp" onclick="sendWhatsApp()">
+      FINALIZAR PEDIDO
+    </button>
+
+    <button class="close-cart" onclick="closeCartModal()">
+      FECHAR
+    </button>
+  </div>
+</div>
+
+<script>
+const whatsappNumber = '5511944875921';
+
+const salgadas = [
+['Atum',3.00],['Atum c/ Queijo',3.50],['Atum c/ Catupiry',3.50],
+['Atum c/ Cheddar',3.50],['Alho c/ Queijo',3.50],['Americana',4.00],
+['Brócolis',3.00],['Brócolis c/ Queijo',3.50],['Brócolis c/ Catupiry',3.50],
+['Brócolis c/ Cheddar',3.50],['Bacon c/ Queijo',3.50],
+['Bacon c/ Catupiry',3.50],['Bacon c/ Cheddar',3.50],
+['Bauru',3.50],['Baiana',4.00],['Calabresa',3.00],
+['Calabresa c/ Queijo',3.50],['Calabresa c/ Catupiry',3.50],
+['Calabresa c/ Cheddar',3.50],['Carne',3.00],
+['Carne c/ Queijo',3.50],['Carne c/ Catupiry',3.50],
+['Carne c/ Cheddar',3.50],['Carne Seca',5.00],
+['Carne Seca c/ Queijo',5.50],['Carne Seca c/ Catupiry',5.50],
+['Caipira',4.00],['Dois Queijos',3.50],
+['Escarola c/ Queijo',3.50],['Frango',3.00],
+['Frango c/ Queijo',3.50],['Frango c/ Cheddar',3.50],
+['Frango c/ Bacon',3.50],['Frango c/ Catupiry',3.50],
+['Milho',3.00],['Milho c/ Catupiry',3.50],
+['Milho c/ Cheddar',3.50],['Milho c/ Queijo',3.50],
+['Mineira',4.00],['Napolitana',3.00],['Palmito',3.00],
+['Palmito c/ Queijo',3.50],['Palmito c/ Catupiry',3.50],
+['Palmito c/ Cheddar',3.50],['Portuguesa',4.50],
+['Queijo',3.00],['Queijo com Bacon',3.50],['Três Queijos',3.50]
+];
+
+const doces = [
+['Ovomaltine',4.50],['Creme de Avelã c/ Granulado',4.50],
+['Chocolate Branco',4.50],['Chocolate c/ Banana',4.50],
+['Chocolate c/ Morango',4.50],['Chocolate c/ Uva',4.50],
+['Creme de Avelã c/ MMs',4.50],['Prestígio',4.50],
+['Queijo c/ Goiabada',3.50]
+];
+
+const cart = [];
+
+function isDoce(name){
+return doces.some(item => item[0] === name);
+}
+
+function renderItems(lista,id){
+const container=document.getElementById(id);
+
+lista.forEach(item=>{
+const div=document.createElement('div');
+div.className='item';
+
+const safeName = item[0].replace(/'/g, "\\'");
+
+ div.innerHTML=`
+ <div>
+ <strong>${item[0]}</strong><br>
+ <span class="price">R$ ${item[1].toFixed(2)}</span>
+ </div>
+
+ <div class="buttons">
+ <button class="remove-btn" onclick="removeFromCart('${safeName}')">-</button>
+ <button class="add-btn" onclick="addToCart('${safeName}', ${item[1]})">+</button>
+ </div>
+ `;
+
+container.appendChild(div);
+});
+}
+
+function addToCart(name,price){
+const existing = cart.find(item=>item.name===name);
+
+if(existing){
+existing.quantity += 1;
+}else{
+cart.push({name,price,quantity:1});
+}
+
+updateCart();
+refreshCartModal();
+}
+
+function removeFromCart(name){
+const existing = cart.find(item=>item.name===name);
+
+if(!existing) return;
+
+existing.quantity -=1;
+
+if(existing.quantity <=0){
+const index = cart.findIndex(item=>item.name===name);
+cart.splice(index,1);
+}
+
+updateCart();
+refreshCartModal();
+}
+
+function updateCart(){
+const cartItems=document.getElementById('cartItems');
+const totalEl=document.getElementById('total');
+
+cartItems.innerHTML='';
+
+let total=0;
+
+const salgadasItems = cart.filter(item => !isDoce(item.name));
+const docesItems = cart.filter(item => isDoce(item.name));
+
+if(salgadasItems.length > 0){
+const title=document.createElement('div');
+title.innerHTML='<strong>🥟 Salgadas</strong>';
+title.style.marginTop='4px';
+cartItems.appendChild(title);
+
+salgadasItems.forEach(item=>{
+total += item.price * item.quantity;
+const div=document.createElement('div');
+div.textContent=`${item.quantity}x ${item.name}`;
+cartItems.appendChild(div);
+});
+}
+
+if(docesItems.length > 0){
+const title=document.createElement('div');
+title.innerHTML='<strong>🍫 Doces</strong>';
+title.style.marginTop='8px';
+cartItems.appendChild(title);
+
+docesItems.forEach(item=>{
+total += item.price * item.quantity;
+const div=document.createElement('div');
+div.textContent=`${item.quantity}x ${item.name}`;
+cartItems.appendChild(div);
+});
+}
+
+totalEl.textContent=total.toFixed(2);
+}
+
+function openCartModal(){
+const modal=document.getElementById('cartModal');
+const modalItems=document.getElementById('modalCartItems');
+const modalTotal=document.getElementById('modalTotal');
+const modalQuantity=document.getElementById('modalQuantity');
+
+modal.style.display='flex';
+modalItems.innerHTML='';
+
+let total=0;
+let totalQuantity=0;
+
+const salgadasItems = cart.filter(item => !isDoce(item.name));
+const docesItems = cart.filter(item => isDoce(item.name));
+
+function appendSection(titleText, itemsList){
+if(itemsList.length === 0) return;
+
+const title=document.createElement('div');
+title.innerHTML=`<strong style="font-size:1.1rem;color:#7d0000;">${titleText}</strong>`;
+title.style.margin='10px 0';
+modalItems.appendChild(title);
+
+itemsList.forEach(item=>{
+total += item.price * item.quantity;
+totalQuantity += item.quantity;
+
+const div=document.createElement('div');
+div.className='cart-item-modal';
+
+const safeName = item.name.replace(/'/g, "\'");
+
+ div.innerHTML=`
+ <div>
+ <strong>${item.quantity}x ${item.name}</strong><br>
+ R$ ${(item.price * item.quantity).toFixed(2)}
+ </div>
+
+ <div class="cart-item-actions">
+ <button class="remove-btn" onclick="removeFromCart('${safeName}')">-</button>
+ <button class="add-btn" onclick="addToCart('${safeName}', ${item.price})">+</button>
+ </div>
+ `;
+
+modalItems.appendChild(div);
+});
+}
+
+appendSection('🥟 Esfihas Salgadas', salgadasItems);
+appendSection('🍫 Esfihas Doces', docesItems);
+
+modalTotal.textContent=total.toFixed(2);
+modalQuantity.textContent = `${totalQuantity} ${totalQuantity === 1 ? 'item' : 'itens'}`;
+}
+
+function refreshCartModal(){
+const modal=document.getElementById('cartModal');
+if(modal.style.display==='flex'){
+openCartModal();
+}
+}
+
+function closeCartModal(){
+document.getElementById('cartModal').style.display='none';
+}
+
+function sendWhatsApp(){
+if(cart.length===0){
+alert('Adicione itens ao pedido!');
+return;
+}
+
+let message='Olá! Gostaria de fazer um pedido:%0A%0A';
+let total=0;
+let totalQuantity=0;
+
+const salgadasItems = cart.filter(item => !isDoce(item.name));
+const docesItems = cart.filter(item => isDoce(item.name));
+
+if(salgadasItems.length > 0){
+message += '🥟 ESFIHAS SALGADAS%0A';
+
+salgadasItems.forEach(item=>{
+message += `• ${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}%0A`;
+total += item.price * item.quantity;
+totalQuantity += item.quantity;
+});
+
+message += '%0A';
+}
+
+if(docesItems.length > 0){
+message += '🍫 ESFIHAS DOCES%0A';
+
+docesItems.forEach(item=>{
+message += `• ${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}%0A`;
+total += item.price * item.quantity;
+totalQuantity += item.quantity;
+});
+
+message += '%0A';
+}
+
+message += `📦 Total de itens: ${totalQuantity}%0A`;
+message += `💰 Total do pedido: R$ ${total.toFixed(2)}`;
+
+window.open(`https://wa.me/${whatsappNumber}?text=${message}`,'_blank');
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+renderItems(salgadas,'salgadas');
+renderItems(doces,'doces');
+</script>
+</body>
+</html>
